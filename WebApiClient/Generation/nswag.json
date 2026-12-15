@@ -1,0 +1,26 @@
+﻿{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "../../DataService/swagger/swagger.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "FormulationWebApiClient",
+      "namespace": "Lab.Formulation.WebApiClient",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateClientInterfaces": true,
+      "injectHttpClient": true,
+      "useBaseUrl": true,
+      "generateBaseUrlProperty": true,
+      "jsonLibrary": "SystemTextJson",
+      "generateExceptionClasses": true,
+      "exceptionClass": "ApiException",
+      "generateOptionalParameters": true,
+      "generateNullableReferenceTypes": true,
+      "newLineBehavior": "LF",
+      "output": "../Generated/FormulationWebApiClient.cs"
+    }
+  }
+}

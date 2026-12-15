@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <PackageId>Lab.Formulation.WebApiClient</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Client de l'API Formulation DataService, généré par NSwag.</Description>
+    <RepositoryUrl>https://github.com/barhoumichaher/lab-formulation</RepositoryUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NSwag.MSBuild" Version="14.8.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ordre de compilation seulement : la DataService (qui écrit swagger.json) est
+         compilée AVANT le client. Pas de DLL référencée, pas de dépendance dans le paquet. -->
+    <ProjectReference
+      Include="..\DataService\Lab.Formulation.DataService\Lab.Formulation.DataService.csproj"
+      ReferenceOutputAssembly="false"
+      PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Juste avant de compiler (après la DataService) : régénère le client depuis swagger.json -->
+  <Target Name="GenerateClient" BeforeTargets="CoreCompile" Condition="'$(SkipNSwag)' != 'true'">
+    <Exec WorkingDirectory="$(ProjectDir)Generation" Command="$(NSwagExe_Net100) run nswag.json" />
+    <ItemGroup>
+      <!-- Le fichier vient d'être réécrit : on le (ré)ajoute à la compilation -->
+      <Compile Remove="Generated/**/*.cs" />
+      <Compile Include="Generated/**/*.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>

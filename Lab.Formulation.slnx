@@ -2,4 +2,7 @@
   <Folder Name="/DataService/">
     <Project Path="DataService/Lab.Formulation.DataService/Lab.Formulation.DataService.csproj" />
   </Folder>
+  <Folder Name="/WebApiClient/">
+    <Project Path="WebApiClient/Lab.Formulation.WebApiClient.csproj" />
+  </Folder>
 </Solution>
