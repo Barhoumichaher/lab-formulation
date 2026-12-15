@@ -8,4 +8,7 @@
   <Folder Name="/WebApiClient/">
     <Project Path="WebApiClient/Lab.Formulation.WebApiClient.csproj" />
   </Folder>
+  <Folder Name="/WebApp/">
+    <Project Path="WebApp/Lab.Formulation.WebApp/Lab.Formulation.WebApp.csproj" />
+  </Folder>
 </Solution>
