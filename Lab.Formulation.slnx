@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/DataService/">
+    <Project Path="DataService/Lab.Formulation.DataService/Lab.Formulation.DataService.csproj" />
+  </Folder>
+</Solution>
