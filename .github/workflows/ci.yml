@@ -1,0 +1,42 @@
+﻿# À chaque push et PR : compile, vérifie que swagger.json et le client NSwag sont à jour,
+# puis lance les tests.
+name: CI Formulation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Jeton (classic, droit read:packages) pour lire les paquets Lab.* : lu par nuget.config
+  GH_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restauration
+        run: dotnet restore
+
+      - name: Compilation (régénère swagger.json et le client NSwag)
+        run: dotnet build -c Release --no-restore
+
+      - name: Fichiers générés à jour ?
+        run: |
+          git add -N .
+          if ! git diff --exit-code --stat -- DataService/swagger WebApiClient/Generated; then
+            echo "::error::Fichiers générés pas à jour : compile en local et commite-les."
+            exit 1
+          fi
+
+      - name: Tests
+        run: dotnet test -c Release --no-build
