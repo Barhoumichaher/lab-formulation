@@ -40,3 +40,18 @@ jobs:
 
       - name: Tests
         run: dotnet test -c Release --no-build
+
+      - name: Régénération du catalogue Copilot
+        shell: pwsh
+        run: >
+          ./tools/update-catalog.ps1 -Solution Lab.Formulation.slnx -Prefix "Lab."
+          -Out .github/skills/lab-nugets/references
+          -DiOut .github/skills/lab-startup-di/references
+
+      - name: Catalogue Copilot à jour ?
+        run: |
+          git add -N .github/skills
+          if ! git diff --exit-code --stat -- .github/skills; then
+            echo "::error::Catalogue Copilot pas à jour : lance tools/update-catalog.ps1."
+            exit 1
+          fi
