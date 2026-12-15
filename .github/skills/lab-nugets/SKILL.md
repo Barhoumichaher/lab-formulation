@@ -1,6 +1,6 @@
 ---
-name: lab-nugets
-description: À utiliser AVANT d'écrire du code qui appelle une API interne (Formulation, DataService, client NSwag, DTO, endpoint HTTP, formules, devises de prix), et avant tout code technique (cache, gestion des erreurs, environnement, santé, repositories). Les paquets NuGet internes Lab.* fournissent déjà ces fonctionnalités ; ce skill indique lesquelles utiliser au lieu de les réécrire.
+name: "lab-nugets"
+description: "À utiliser AVANT d'écrire du code qui appelle une API interne (Formulation, DataService, client NSwag, DTO, endpoint HTTP, formules, devises de prix), et avant tout code technique (cache, gestion des erreurs, environnement, santé, repositories). Les paquets NuGet internes Lab.* fournissent déjà ces fonctionnalités ; ce skill indique lesquelles utiliser au lieu de les réécrire."
 ---
 
 # Paquets NuGet internes Lab.*

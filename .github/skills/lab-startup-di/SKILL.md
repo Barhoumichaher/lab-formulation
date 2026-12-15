@@ -1,6 +1,6 @@
 ---
-name: lab-startup-di
-description: À utiliser AVANT de modifier Program.cs ou la configuration de démarrage d'une API, de la WebApp ou d'un batch : enregistrer un service, un repository, le client de l'API Formulation, le cache, la gestion des exceptions, la santé, l'environnement, un middleware ou un endpoint (AddXxx, UseXxx, MapXxx, injection de dépendances). Les paquets Lab.* fournissent déjà ces méthodes ; ce skill indique lesquelles utiliser.
+name: "lab-startup-di"
+description: "À utiliser AVANT de modifier Program.cs ou la configuration de démarrage d'une API, de la WebApp ou d'un batch : enregistrer un service, un repository, le client de l'API Formulation, le cache, la gestion des exceptions, la santé, l'environnement, un middleware ou un endpoint (AddXxx, UseXxx, MapXxx, injection de dépendances). Les paquets Lab.* fournissent déjà ces méthodes ; ce skill indique lesquelles utiliser."
 ---
 
 # Démarrage des applications : méthodes des paquets Lab.*
