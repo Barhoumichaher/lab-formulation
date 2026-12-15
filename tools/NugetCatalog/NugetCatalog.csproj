@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Générateur de catalogue d'API pour paquets NuGet.
+    Lit les .nupkg (sans les exécuter) et produit un fichier Markdown par paquet,
+    lisible par Copilot dans un skill. Aucune dépendance externe : seulement System.Reflection.Metadata, inclus dans .NET.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
